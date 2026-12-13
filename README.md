@@ -15,6 +15,12 @@
 | Gỡ ứng dụng hoặc quản lý phiên làm việc | Gỡ ứng dụng, Quản lý tiến trình, Dịch vụ hệ thống, Ứng dụng khởi động |
 | Xem hoạt động và đổi tùy chọn | Lịch sử, Cài đặt |
 
+## Phạm vi hỗ trợ và lộ trình
+
+Hiện tại, WusDev Cleaner chỉ hỗ trợ **Ubuntu 24.04 LTS trên amd64 (x86-64)**. Dự án ưu tiên sửa lỗi, kiểm tra độ an toàn khi dọn và khôi phục dữ liệu, đồng thời kiểm thử cài đặt và nâng cấp trên Ubuntu.
+
+Chỉ sau khi phiên bản Ubuntu hoạt động ổn định, dự án mới mở rộng sang **Debian, Fedora, Arch Linux và Linux Mint**. Bốn bản phân phối này chưa được hỗ trợ chính thức và chưa có lịch phát hành.
+
 ## Cài đặt trên Ubuntu 24.04 LTS
 
 Bản phát hành này dành cho **amd64 (x86-64)**. Kiểm tra kiến trúc bằng `dpkg --print-architecture`. Tải cả gói DEB và tệp `SHA256SUMS` từ [GitHub Releases](https://github.com/Meliodaspro/wusdev-cleaner/releases/tag/v0.8.0) vào cùng một thư mục. Mở Terminal tại đó.
