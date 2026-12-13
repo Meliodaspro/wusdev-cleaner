@@ -1,0 +1,335 @@
+.lensStart,
+.mapPane {
+  background:
+    radial-gradient(ellipse at 50% 42%, #4055d232, transparent 64%),
+    radial-gradient(ellipse at 70% 70%, #04bfe515, transparent 54%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lensStart {
+  min-height: calc(100vh - 128px);
+  text-align: center;
+  gap: 11px;
+}
+.lensStart h2 {
+  font-size: clamp(27px, 3vw, 40px);
+  letter-spacing: -1.3px;
+  margin: 12px 0 0;
+}
+.lensStart p {
+  max-width: 395px;
+  line-height: 1.6;
+  font-size: 15px;
+  justify-content: center;
+}
+.lensStart p:last-child {
+  font-size: 12px;
+}
+.lensStart button,
+.stopDisk {
+  margin: 18px 0 5px;
+  border-radius: 99px;
+  padding: 16px 32px;
+  font-size: 16px;
+  background: linear-gradient(115deg, #8051f3, #536dff 65%, #248fed);
+  color: white;
+  box-shadow:
+    0 8px 34px #4541fb55,
+    inset 0 1px 1px #ffffff80;
+}
+.planet {
+  position: relative;
+  width: min(36vh, 310px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid #8ab7ff3d;
+  box-shadow:
+    0 0 0 22px #95bfff06,
+    0 0 0 52px #a598ff05;
+  background: radial-gradient(circle, #7955f685, transparent 70%);
+}
+.planet:before,
+.planet:after {
+  position: absolute;
+  content: "";
+  inset: 12%;
+  border-radius: 100%;
+  border: 1px dashed #8daeff65;
+}
+.planet:after {
+  inset: 20%;
+  border-style: solid;
+  border-color: #98d7ff60;
+  background: linear-gradient(145deg, #8ef5ff30, #562ada55);
+  box-shadow: inset 0 0 24px #91eaff40;
+}
+.planet .drive,
+.planet span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(145deg, #77f4ff, #459eff 48%, #7244fc);
+  border-radius: 28%;
+  width: 39%;
+  aspect-ratio: 1;
+  transform: rotate(-10deg);
+  color: white;
+  box-shadow:
+    inset 1px 2px 2px #ffffff8a,
+    0 7px 0 #403bba,
+    0 20px 40px #211d8399;
+}
+.planet svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.7;
+}
+.planet span {
+  width: 17%;
+  box-shadow:
+    inset 1px 1px 2px #ffffff77,
+    0 8px 12px #11144542;
+}
+.planet span:nth-child(2) {
+  left: 0;
+  top: 15%;
+  background: linear-gradient(140deg, #7aeaff, #1676ff);
+}
+.planet span:nth-child(3) {
+  right: 3%;
+  top: 8%;
+  transform: rotate(13deg);
+  background: linear-gradient(140deg, #ffb281, #ff4b89);
+}
+.planet span:nth-child(4) {
+  left: 8%;
+  bottom: 5%;
+  transform: rotate(10deg);
+  background: linear-gradient(140deg, #ef8bff, #853bf4);
+}
+.planet span:nth-child(5) {
+  right: 1%;
+  bottom: 13%;
+  background: linear-gradient(140deg, #45eab6, #008aaa);
+}
+.scanning .planet:before {
+  border: 3px solid transparent;
+  border-top-color: #4ff2ff;
+  animation: orbit 1.6s linear infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lensBar,
+.paneHeading,
+.fileRow,
+.explorer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.lensBar .crumbs {
+  flex: 1;
+  margin: 0;
+}
+.lensBar > button {
+  background: var(--line);
+  padding: 8px 13px;
+  white-space: nowrap;
+  margin: 0;
+}
+.lensBar .crumbs button {
+  background: none;
+  color: var(--muted);
+}
+.lensBar .crumbs button:hover {
+  background: var(--line);
+}
+.lensBar .crumbs span:last-child button {
+  color: inherit;
+}
+.diskNotice {
+  padding: 9px;
+  color: var(--accent);
+}
+.explorer {
+  height: clamp(415px, calc(100vh - 250px), 780px);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  gap: 0;
+  align-items: stretch;
+}
+.mapPane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background-color: #080f251f;
+  justify-content: space-between;
+  padding: 18px 6px 14px;
+  overflow: hidden;
+}
+.mapTitle {
+  text-align: center;
+}
+.mapTitle h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 4px;
+}
+.mapTitle p {
+  justify-content: center;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.bubbleMap {
+  position: relative;
+  width: 100%;
+  max-width: calc(clamp(415px, 100vh - 250px, 780px) - 130px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  animation: arrive 0.35s ease-out;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.88);
+    opacity: 0.1;
+  }
+}
+.lens .bubble {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  color: white;
+  background: radial-gradient(
+    circle at 32% 16%,
+    hsl(var(--h) 95% 78%),
+    hsl(var(--h) 80% 57%) 40%,
+    hsl(var(--h) 80% 34%) 90%
+  );
+  box-shadow:
+    inset 0 1px 3px #ffffffa6,
+    inset 0 -3px 9px #11145429,
+    0 5px 20px hsl(var(--h) 85% 46% / 0.2);
+  transition:
+    transform 0.18s,
+    outline 0.18s;
+  overflow: hidden;
+  text-shadow: 0 1px 4px #20204499;
+  container-type: inline-size;
+}
+.lens .bubble.lit,
+.lens .bubble:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+  outline: 2px solid #fff;
+  z-index: 1;
+}
+.bubble b,
+.bubble span {
+  max-width: 88%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(9px, 11cqw, 15px);
+  font-weight: 650;
+}
+.bubble span {
+  font-size: clamp(9px, 10cqw, 14px);
+  font-weight: 500;
+}
+.bubble svg {
+  width: clamp(12px, 19cqw, 34px);
+  height: auto;
+  fill: #ffffff45;
+}
+.mapHint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  max-width: 95%;
+  min-height: 34px;
+}
+.filePane {
+  width: 41%;
+  min-width: 292px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 0 9px 10px;
+  background: var(--side);
+}
+.paneHeading {
+  padding: 16px 11px;
+  justify-content: space-between;
+}
+.fileScroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+}
+.fileRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 14px;
+  text-align: left;
+  padding: 12px 9px;
+  border-radius: 12px;
+}
+.fileRow b {
+  display: block;
+  font-size: 13px;
+}
+.fileRow > svg:first-child {
+  width: 22px;
+  height: 22px;
+  color: hsl(var(--h) 85% 68%);
+  fill: hsl(var(--h) 90% 60% / 0.35);
+}
+.fileRow > svg:last-child {
+  width: 14px;
+  color: var(--muted);
+}
+.fileRow p {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.fileRow.lit,
+.fileRow:hover {
+  background: hsl(var(--h) 80% 65% / 0.18);
+}
+.lens details {
+  padding: 16px 10px;
+}
+.lens summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubbleMap,
+  .scanning .planet:before {
+    animation: none;
+  }
+  .lens .bubble {
+    transition: none;
+  }
+}

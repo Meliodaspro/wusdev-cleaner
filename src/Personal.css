@@ -1,0 +1,85 @@
+.personal .diskTools {
+  margin: 0;
+}
+.personalLine {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.personalLine:last-child {
+  border: none;
+  padding-bottom: 2px;
+}
+.personalLine > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.personalLine p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.personalLine > svg {
+  width: 19px;
+  color: var(--muted);
+  flex: none;
+}
+.personalLine .powered,
+.personalLine.ok > svg,
+.personalLine.ok > span {
+  color: #25bc9b;
+}
+.personalLine.failed > svg,
+.personalLine.failed > span {
+  color: #ef8265;
+}
+.personalLine > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.padlock,
+.prefSwitch {
+  width: 44px;
+  display: flex;
+  justify-content: center;
+}
+.prefSwitch {
+  height: 24px;
+  padding: 3px;
+  border-radius: 100px;
+  background: #7885a477;
+  justify-content: start;
+}
+.prefSwitch[aria-checked="true"] {
+  background: linear-gradient(110deg, #7656fa, #488bff);
+}
+.prefSwitch span {
+  width: 18px;
+  height: 18px;
+  background: white;
+  box-shadow: 0 2px 4px #0002;
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+.prefSwitch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+.personalLine select {
+  color: inherit;
+  background: var(--side);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 10px;
+  color-scheme: dark;
+}
+.light .personalLine select {
+  color-scheme: light;
+}
+.reduced *,
+.reduced *::after,
+.reduced *::before {
+  animation: none !important;
+  transition: none !important;
+}

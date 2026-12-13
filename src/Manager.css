@@ -1,0 +1,209 @@
+.manager {
+  --brand: #5bbcff;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.manager.ai {
+  --brand: #b19bff;
+}
+.light .manager {
+  --brand: #1961c3;
+}
+.light .manager.ai {
+  --brand: #7442b9;
+}
+.serviceSummary {
+  background:
+    radial-gradient(
+      ellipse at 90% 30%,
+      color-mix(in srgb, var(--brand) 23%, transparent),
+      transparent 70%
+    ),
+    var(--panel);
+}
+.serviceLine,
+.serviceTools,
+.metrics,
+.serviceTabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.serviceLine i {
+  width: 47px;
+  height: 47px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #4ed2ff, #265cf4);
+}
+.ai .serviceLine i {
+  background: linear-gradient(135deg, #c081ff, #6350fa);
+}
+.serviceLine > button,
+.serviceTabs {
+  background: var(--line);
+}
+.serviceLine > button:hover {
+  color: var(--brand);
+}
+.serviceLine > button {
+  white-space: nowrap;
+}
+.serviceSummary button {
+  margin-left: auto;
+}
+.metrics {
+  margin-top: 18px;
+  gap: 32px;
+  color: var(--muted);
+}
+.metrics b {
+  font-size: 22px;
+  color: var(--brand);
+  margin-right: 5px;
+}
+.serviceTabs {
+  border-radius: 14px;
+  padding: 5px;
+}
+.serviceTabs button {
+  flex: 1;
+  justify-content: center;
+}
+.serviceTabs .selected {
+  box-shadow: none;
+  color: var(--brand);
+  background: var(--panel);
+}
+.serviceTools {
+  margin: 5px 0;
+}
+.serviceTools label {
+  font-size: 13px;
+}
+.serviceTools .search {
+  flex: 1;
+}
+.serviceTools input[type="search"] {
+  width: 100%;
+}
+.manager .resource {
+  padding: 16px 19px;
+  border-radius: 16px;
+}
+.resource .serviceLine > svg {
+  flex: none;
+  color: var(--brand);
+}
+.resource b,
+.manager p,
+.manager h3 {
+  overflow-wrap: anywhere;
+}
+.resource p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.resource span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.resource .online {
+  color: #20be97;
+  background: #1fba9117;
+  border-radius: 15px;
+  padding: 5px 9px;
+}
+.resource details {
+  margin: 9px 0 0 38px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.resource summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+.resource summary svg {
+  width: 14px;
+  height: 14px;
+}
+.resource details[open] svg {
+  transform: rotate(180deg);
+}
+.manager dialog p {
+  margin: 16px 0;
+  line-height: 1.6;
+}
+.serviceError {
+  color: #e98267;
+  padding: 12px;
+}
+@media (max-width: 1000px) {
+  .serviceLine {
+    gap: 8px;
+  }
+  .serviceLine button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+.activity .diskTools {
+  margin: 0;
+}
+.taskTable {
+  padding: 12px 17px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.taskCaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0 12px;
+}
+.unitLine,
+.processLine {
+  display: grid;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 5px;
+  border-top: 1px solid var(--line);
+}
+.processLine {
+  grid-template-columns: minmax(0, 1fr) 65px 75px 95px 94px 38px;
+}
+.unitLine {
+  grid-template-columns: minmax(0, 1fr) 130px 90px;
+}
+.taskTable b {
+  overflow-wrap: anywhere;
+}
+.taskTable p,
+.columnsHead {
+  color: var(--muted);
+  font-size: 12px;
+}
+.taskTable button:hover,
+.processLine:hover,
+.unitLine:hover {
+  background: var(--line);
+}
+.taskTable button {
+  padding: 8px;
+}
+.taskTable svg {
+  color: var(--muted);
+}
+.taskTable button svg {
+  color: var(--brand);
+}
+.taskTable .active {
+  color: #22b999;
+}
+.taskTable .failed,
+.taskTable .hot {
+  color: #ef8655;
+}

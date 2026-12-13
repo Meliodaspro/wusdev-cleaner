@@ -1,0 +1,65 @@
+.uninstall .diskTools {
+  margin: 0;
+}
+.appList > p {
+  margin-bottom: 12px;
+}
+.appLine {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 55px 98px 108px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.appLine img,
+.uninstall dialog img {
+  object-fit: contain;
+}
+.appLine > span {
+  background: var(--line);
+  color: var(--accent);
+  border-radius: 7px;
+  text-align: center;
+  padding: 5px;
+  font-size: 12px;
+}
+.appLine > div p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.appLine > div b {
+  overflow-wrap: anywhere;
+}
+.appLine > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.appLine > button,
+.appLine > p {
+  justify-content: center;
+}
+.appLine > button {
+  background: var(--line);
+  font-size: 13px;
+}
+.appLine > button:hover {
+  color: #ef777a;
+  background: #f658581c;
+}
+.uninstall .removeApp {
+  background: #c73350;
+  color: white;
+}
+.uninstall dialog label {
+  font-size: 14px;
+}
+.uninstall dialog input {
+  flex: none;
+}
+.uninstall dialog .serviceLine p {
+  margin: 5px 0;
+}
+.uninstall dialog .review p {
+  margin: 5px 0;
+}
